@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hug Quest: Neon Embrace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas" style="cursor: crosshair;"></canvas>
+    
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>Loading Hugs...</p>
+    </div>
+
+    <div id="start-screen">
+    <div class="heart-bg" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="heart-bg" style="left: 30%; animation-delay: 2s;">💖</div>
+    <div class="heart-bg" style="left: 70%; animation-delay: 4s;">✨</div>
+    <div class="heart-bg" style="left: 90%; animation-delay: 1s;">💗</div>
+
+    <div class="modal-content">
+        <p style="color: var(--neon-pink); font-weight: bold; margin-bottom: 0;">WELCOME TO</p>
+        <h1 class="neon-text">HUG QUEST</h1>
+        <div style="margin: 20px 0;">
+             <img src="giphy.gif" style="width: 80px; border-radius: 50%;">
+        </div>
+        <p>Spread warmth and catch every hug!</p>
+        <button id="start-btn">SPREAD THE LOVE</button>
+    </div>
+</div>
+    </div>
+
+    <div id="ui-layer">
+        <div class="hud">
+            <div class="stat-group">
+                <label>WARMTH</label>
+                <div class="progress-bar"><div id="warmth-fill"></div></div>
+            </div>
+            <div class="stat-group">
+                <label>SCORE</label>
+                <div id="score-val">0000</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="hidden">
+        <div class="modal-content">
+            <img id="victory-gif" src="" alt="Victory Hug">
+            <h2 class="neon-text">MAXIMUM WARMTH!</h2>
+            <p>You caught all the hugs!</p>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

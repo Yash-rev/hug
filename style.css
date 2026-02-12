@@ -1,0 +1,330 @@
+:root {
+    --dark-bg: #050505;
+    --neon-pink: #ff2d55;
+    --cute-purple: #7042f8;
+    --glass: rgba(255, 255, 255, 0.05);
+    --grid-color: rgba(112, 66, 248, 0.15);
+}
+
+body, html {
+    margin: 0; 
+    padding: 0;
+    width: 100%; 
+    height: 100%;
+    background-color: var(--dark-bg);
+    /* Animated Grid Background */
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-move 20s linear infinite;
+    color: white;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+}
+
+@keyframes grid-move {
+    from { background-position: 0 0; }
+    to { background-position: 0 600px; }
+}
+#player-sprite {
+    position: absolute;
+    bottom: 20px; /* Distance from bottom */
+    width: 120px;
+    height: auto;
+    pointer-events: none; /* Allows clicks to pass through to the game */
+    z-index: 100; /* Keeps it above the background and canvas */
+    will-change: transform;
+    /* This prevents the "disappearing" if the screen is small */
+    transform: translateY(0); 
+    transition: transform 0.1s ease-out, opacity 0.3s ease;
+}
+/* Preloader */
+#loader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--dark-bg);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 100;
+}
+
+.spinner {
+    width: 50px; height: 50px;
+    border: 5px solid var(--glass);
+    border-top: 5px solid var(--neon-pink);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* HUD Styling */
+#ui-layer {
+    position: absolute; top: 0; left: 0; width: 100%;
+    padding: 20px; pointer-events: none; z-index: 10;
+}
+
+.hud {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    padding: 15px 30px; 
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.stat-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-group label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--neon-pink);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.progress-bar {
+    width: 200px; height: 12px;
+    background: rgba(0,0,0,0.5); 
+    border-radius: 6px; 
+    overflow: visible;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+#warmth-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, var(--cute-purple), var(--neon-pink));
+    box-shadow: 0 0 15px var(--neon-pink);
+    border-radius: 6px;
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+/* Glowing tip of the warmth bar */
+#warmth-fill::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    height: 22px;
+    width: 22px;
+    background: white;
+    filter: blur(8px);
+    border-radius: 50%;
+    animation: flicker 1.5s infinite alternate;
+}
+
+/* Modal and Victory Screen */
+.hidden { display: none !important; }
+
+#modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px);
+    display: flex; justify-content: center; align-items: center; z-index: 50;
+}
+
+.modal-content {
+    background: #111; 
+    padding: 50px; 
+    border-radius: 40px;
+    text-align: center; 
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 50px rgba(255, 45, 85, 0.2);
+}
+
+#victory-gif { 
+    width: 280px; 
+    border-radius: 20px; 
+    margin-bottom: 25px; 
+    border: 3px solid var(--cute-purple);
+}
+
+.neon-text {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+}
+
+/* Play Again Button */
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--neon-pink);
+    padding: 15px 45px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-top: 20px;
+    box-shadow: 0 0 15px rgba(255, 45, 85, 0.3);
+}
+
+button:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 30px var(--neon-pink);
+    transform: translateY(-3px) scale(1.05);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes flicker {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* Canvas needs to be transparent to see the grid */
+#gameCanvas {
+    display: block;
+    background: transparent;
+}
+
+/* ... [KEEP PREVIOUS CSS EXACTLY THE SAME] ... */
+
+/* New Start Screen Overlay */
+#start-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 80;
+}
+
+/* Ensure Canvas is on top for confetti visibility */
+#gameCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    background: transparent;
+    z-index: 60; /* Higher than modal (50) to show confetti over it */
+    pointer-events: none; /* Allows button clicks through canvas */
+}
+
+/* Allow mouse moves for the game, but enable pointer-events on UI buttons */
+#start-screen, #modal {
+    pointer-events: auto;
+}
+
+#ui-layer {
+    z-index: 20;
+}
+
+/* Ensure player sprite is visible but under confetti */
+#player-sprite {
+    z-index: 15;
+}
+
+/* ... [Keep your previous root and body variables] ... */
+
+/* Cute Floating Background Elements */
+.heart-bg {
+    position: absolute;
+    color: var(--neon-pink);
+    opacity: 0.2;
+    font-size: 2rem;
+    animation: float-up 10s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float-up {
+    from { transform: translateY(110vh) rotate(0deg); opacity: 0.5; }
+    to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Enhanced Modal Styling */
+.modal-content {
+    background: rgba(17, 17, 17, 0.9);
+    padding: 40px; 
+    border-radius: 40px;
+    text-align: center; 
+    border: 3px solid var(--cute-purple);
+    box-shadow: 0 0 30px var(--cute-purple), inset 0 0 15px var(--neon-pink);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative border for the screens */
+.modal-content::before {
+    content: '✨';
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 1.5rem;
+}
+
+.modal-content::after {
+    content: '✨';
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    font-size: 1.5rem;
+}
+
+#start-screen .neon-text {
+    font-size: 4rem;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+    
+    /* 1. Define the gradient background */
+    background: linear-gradient(to bottom, #fff, var(--neon-pink));
+    
+    /* 2. Clip the background to the text */
+    -webkit-background-clip: text;
+    background-clip: text; /* Standard version for compatibility */
+    
+    /* 3. Make the actual text transparent so the background shows through */
+    -webkit-text-fill-color: transparent; 
+    color: transparent; /* Fallback */
+
+    filter: drop-shadow(0 0 10px var(--neon-pink));
+}
+
+#victory-gif { 
+    width: 280px; 
+    border-radius: 30px; 
+    margin-bottom: 25px; 
+    border: 5px solid var(--neon-pink);
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* Buttons with a "jiggle" effect */
+button {
+    /* ... keep previous button styles ... */
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#gameCanvas, body {
+    /* Custom Neon Pink Crosshair */
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><line x1='16' y1='8' x2='16' y2='24' stroke='%23ff2d55' stroke-width='2' stroke-linecap='round'/><line x1='8' y1='16' x2='24' y2='16' stroke='%23ff2d55' stroke-width='2' stroke-linecap='round'/><circle cx='16' cy='16' r='3' fill='none' stroke='%23ff2d55' stroke-width='1'/></svg>") 16 16, crosshair;
+}
+
+/* Different color for the start button */
+#start-btn {
+    cursor: pointer;
+}
