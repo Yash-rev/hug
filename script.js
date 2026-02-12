@@ -175,7 +175,7 @@ function gameLoop() {
             } else {
                 errorAudio.currentTime = 0;
                 errorAudio.play().catch(e => {});
-                state.warmth = Math.max(0, state.warmth - 15);
+                state.warmth = Math.max(0, state.warmth - 25);
             }
             state.items.splice(i, 1);
             updateUI();
